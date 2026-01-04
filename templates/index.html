@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width,initial-scale=1">
+    <title>Constructor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="header-container">
+        <input type="text" id="inputTextBox" placeholder="Selected values will appear here...">
+        <div class="controls-container">
+            <button id="executeQueryBtn">Start</button>
+            <button id="explainBtn">Explain</button>
+            <button id="cancelQueryBtn">Cancel</button>
+            <button id="exportxlsxBtn">Export to .xlsx</button>
+            <button id="copyToClipboardBtn">Copy</button>
+            
+            <button id="clearCustomerBtn" onclick="resetCustomerId();">Reset customer_id</button>
+            <button id="resetIdBtn" onclick="resetId();">Reset id</button>
+            <button id="resetTxidBtn" onclick="resetTxid();">Reset txid</button>
+            
+            <button id="toggleCFBtn">Cond. formatting</button>
+            
+            <input type="text" id="txamount" placeholder="turnover per position (<>=)" style="width: 175px;"/>
+            <input type="text" id="loyaltyCodeInput" placeholder="enter product_id/s (comma-sep)" style="width: 207px;"/>
+            
+            <button id="loyalBtn" onclick="$('#cardFilter').val('loyal'); buildQuery();">Loyal only</button>
+            <button id="nonloyalBtn" onclick="$('#cardFilter').val('nonloyal'); buildQuery();">Unloyal only</button>
+            <button id="resetCardBtn" onclick="$('#cardFilter').val(''); buildQuery();">Reset loyalty</button>
+            <input type="hidden" id="cardFilter" value="">
+            <span id="uploadStatus"></span>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div class="left-lists-container">
+            <div class="scrollable-list">
+                <div class="list-title">Dimensions</div>
+                <div class="list-items" id="dimensions"></div>
+            </div>
+            <div class="selected-items" id="selected-dimensions"></div>
+            <div class="scrollable-list">
+                <div class="list-title">Measures</div>
+                <div class="list-items" id="measures"></div>
+            </div>
+            <div class="selected-items" id="selected-measures"></div>
+        </div>
+
+        <div class="center-results-container">
+            <div id="querySummaryContainer"></div>
+            <div id="queryResultsContainer"></div>
+        </div>
+
+        <div id="right-sidebar"></div>
+    </div>
+  
+    <div id="benchmarkBar">
+        <span>Status: <strong>Ready</strong></span>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <script src="https://cdn.socket.io/4.1.3/socket.io.min.js"></script>
+
+    <script>
+        const CONFIG = {
+            D: {{ D | tojson }},
+            M: {{ M | tojson }},
+            F: {{ F | tojson }},
+            T: {{ T }},
+            preSelections: {{ pre_selections | tojson }},
+            predefinedQuery: {{ predefined_query | tojson }},
+            dbSchema: {{ db_schema | tojson }},
+            smartFilterColumns: {{ smart_filter_columns | tojson }}
+        };
+    </script>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/query_builder.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/renderer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
